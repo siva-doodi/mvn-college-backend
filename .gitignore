@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Build folders
+dist/
+build/
+out/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# ZIP files (like the 1.1GB one you mentioned)
+*.zip
