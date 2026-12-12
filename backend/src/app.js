@@ -5,7 +5,26 @@ const path = require("path");
 
 const swaggerUi = require("swagger-ui-express");
 const swaggerSpec = require("./config/swagger");
-
+// College Website Routes
+const websiteCollegeContentRoutes = require("./routes/college-website/collegeContentRoutes");
+const websiteCourseRoutes = require("./routes/college-website/courseRoutes");
+const websiteCollegeProfileRoutes = require("./routes/college-website/collegeProfileRoutes");
+const websiteAchievementRoutes = require("./routes/college-website/achievementRoutes");
+const websiteLeadershipRoutes = require("./routes/college-website/leadershipRoutes");
+const websiteWhyChooseRoutes = require("./routes/college-website/whyChooseRoutes");
+const websiteFacilityRoutes = require("./routes/college-website/facilityRoutes");
+const websiteAlumniRoutes = require("./routes/college-website/alumniRoutes");
+const websiteLifeAtMvnRoutes = require("./routes/college-website/lifeAtMvnRoutes");
+const websiteNewsEventRoutes = require("./routes/college-website/newsEventRoutes");
+const websiteOrganizationRoutes = require("./routes/college-website/organizationRoutes");
+const websiteCourseListRoutes = require("./routes/college-website/courseListingRoutes");
+const websiteNewsListRoutes = require("./routes/college-website/newsListingRoutes");
+const websiteAlumniListRoutes = require("./routes/college-website/alumniListingRoutes");
+const websiteAdministrationListingRoutes = require("./routes/college-website/administrationRoutes");
+const websiteOrganizationSubRoutes = require("./routes/college-website/organizationSubRoutes");
+const websiteOrganizationDetailsRoutes = require("./routes/college-website/organizationDetailsRoutes");
+const websiteContactRoutes = require("./routes/college-website/contactRoutes");
+//---end
 const authRoutes = require("./routes/auth/authRoutes");
 const errorMiddleware = require("./middleware/errorMiddleware");
 const registrationRoutes = require("./routes/registrationRoutes");
@@ -21,6 +40,8 @@ const studentRegistrationRoutes = require("./routes/students/studentRegistration
 const studentBulkUploadRoutes = require("./routes/students/studentBulkUploadRoute");
 const studentUpdateRoutes = require("./routes/students/studentUpadteRoutes");
 const masterRoutes = require("./routes/master/masterRoutes");
+
+
 const studentDashboardRoutes = require(
     "./routes/students/studentDashboardRoutes"
 );
@@ -82,6 +103,27 @@ app.get("/api-docs.json", (req, res) => {
     res.status(200).json(swaggerSpec);
 });
 
+
+// College Website API Routes
+app.use("/api/college-content", websiteCollegeContentRoutes);
+app.use("/api/courses", websiteCourseRoutes);
+app.use("/api/college-profile", websiteCollegeProfileRoutes);
+app.use("/api/achievements", websiteAchievementRoutes);
+app.use("/api/leadership", websiteLeadershipRoutes);
+app.use("/api/why-choose", websiteWhyChooseRoutes);
+app.use("/api/facilities", websiteFacilityRoutes);
+app.use("/api/alumni", websiteAlumniRoutes);
+app.use("/api/life-at-mvn", websiteLifeAtMvnRoutes);
+app.use("/api/news-and-events", websiteNewsEventRoutes);
+app.use("/api/organizations", websiteOrganizationRoutes);
+app.use("/api/organization-sub", websiteOrganizationSubRoutes);
+app.use("/api/course-list", websiteCourseListRoutes);
+app.use("/api/news-list", websiteNewsListRoutes);
+app.use("/api/alumni-list", websiteAlumniListRoutes);
+app.use("/api/organization-list", websiteAdministrationListingRoutes);
+app.use("/api/contact", websiteContactRoutes);
+app.use("/api/website", websiteOrganizationDetailsRoutes);
+//---end
 // ============================================
 // AUTH ROUTES
 // ============================================
