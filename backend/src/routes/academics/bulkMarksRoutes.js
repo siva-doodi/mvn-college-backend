@@ -616,7 +616,8 @@ router.get("/excel/master-data", async (req, res, next) => {
       ),
 
       query(
-        `SELECT pr.program_id,
+        `SELECT pr.id,
+                 pr.program_id,
                 pr.regulation_id,
                 pr.academic_session_id
          FROM program_regulations pr

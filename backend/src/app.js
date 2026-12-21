@@ -64,6 +64,8 @@ const studentEnrollmentRoutes = require(
 const bulkMarksRoutes = require(
   "./routes/academics/bulkMarksRoutes"
 );
+
+const academicsetupRoutes = require("./routes/master/academicsetupRoutes");
 const app = express();
 
 // ============================================
@@ -146,6 +148,7 @@ app.use("/api/students", studentUpdateRoutes);
 
 //master
 app.use("/api/master-data", masterRoutes);
+app.use("/api/academicsetup", academicsetupRoutes);
 // ============================================
 // HEALTH CHECK
 // ============================================

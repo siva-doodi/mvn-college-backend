@@ -159,6 +159,7 @@ const getStudents = async (req, res) => {
 
         s.roll_number,
         s.registration_number,
+        s.apaar_id,
 
         s.department_id,
         d.name AS department,
@@ -200,7 +201,9 @@ const getStudents = async (req, res) => {
         s.mother_name,
         s.guardian_phone,
         s.emergency_contact,
-        s.address
+        s.address,
+        s.apaar_id
+        
 
       FROM students s
 

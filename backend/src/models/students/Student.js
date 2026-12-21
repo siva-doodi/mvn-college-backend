@@ -130,7 +130,11 @@ const Student = sequelize.define(
             allowNull: true,
             defaultValue: true,
         },
-
+        apaar_id: {
+            type: DataTypes.STRING(50),
+            allowNull: true,
+            unique: true,
+        },
         status: {
             type: DataTypes.ENUM("ACTIVE", "INACTIVE"),
             allowNull: true,

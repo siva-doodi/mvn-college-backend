@@ -645,7 +645,7 @@ exports.updateSemester = async (req, res) => {
 
         return res.json({
             success: true,
-            message: "Semester updated successfully",
+            message: "Semester updated successfully,6565763456",
             data: semester,
         });
     } catch (error) {
@@ -845,6 +845,36 @@ exports.updateSubject = async (req, res) => {
 
 
 
+};
+// DELETE SUBJECT (SOFT DELETE)
+// DELETE SUBJECT BY ID (PERMANENT DELETE)
+exports.deleteSubject = async (req, res) => {
+    try {
+        const { id } = req.params;
+
+        const subject = await Subject.findByPk(id);
+
+        if (!subject) {
+            return res.status(404).json({
+                success: false,
+                message: "Subject not found",
+            });
+        }
+
+        await Subject.destroy({
+            where: {
+                id,
+            },
+        });
+
+        return res.status(200).json({
+            success: true,
+            message: "Subject deleted successfully",
+        });
+
+    } catch (error) {
+        return handleError(res, error);
+    }
 };
 exports.getMasterData = async (req, res) => {
     try {

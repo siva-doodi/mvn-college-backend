@@ -48,6 +48,7 @@ const verifyToken = async (req, res, next) => {
             email: user.email,
             role: user.role,
             register_number: user.register_number,
+            college_id: user.college_id
         };
 
         next();

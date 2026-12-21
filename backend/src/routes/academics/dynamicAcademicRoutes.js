@@ -243,21 +243,6 @@ router.post(
       return fail(res, 400, "Valid regulation code and name required");
     }
 
-    const existing = await query(
-      `SELECT id FROM academic_regulations
-       WHERE college_id = :collegeId
-         AND regulation_code = :code
-       LIMIT 1`,
-      {
-        collegeId,
-        code: regulation_code.trim(),
-      }
-    );
-
-    if (existing.length) {
-      return fail(res, 409, "Regulation code already exists");
-    }
-
     await execute(
       `INSERT INTO academic_regulations
        (

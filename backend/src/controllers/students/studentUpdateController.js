@@ -281,7 +281,7 @@ const updateAcademicInformation = async ({
       !/^\d{4}-\d{2}-\d{2}$/.test(admissionDate) ||
       Number.isNaN(parsed.getTime()) ||
       parsed.toISOString().slice(0, 10) !==
-        admissionDate
+      admissionDate
     ) {
       throw createError("Invalid admission date.");
     }
@@ -337,8 +337,8 @@ const updateAcademicInformation = async ({
 
   const sectionId =
     body.section_id === "" ||
-    body.section_id === null ||
-    body.section_id === undefined
+      body.section_id === null ||
+      body.section_id === undefined
       ? null
       : requiredId(body.section_id, "section");
 
@@ -729,7 +729,11 @@ const updateStudent = async (req, res) => {
         body.phone,
         "Phone"
       ),
-
+      apaar_id: optionalText(
+        body.apaar_id,
+        50,
+        "APAAR ID"
+      ),
       date_of_birth: validateDate(
         body.date_of_birth
       ),
@@ -907,6 +911,7 @@ const updateStudent = async (req, res) => {
         roll_number: student.roll_number,
         registration_number:
           student.registration_number,
+          apaar_id: student.apaar_id,
 
         phone: student.phone,
         date_of_birth: student.date_of_birth,

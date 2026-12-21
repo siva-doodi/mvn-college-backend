@@ -599,7 +599,7 @@ router.post("/subjects", master.createSubject);
  *         description: Subject updated
  */
 router.put("/subjects/:id", master.updateSubject);
-
+router.delete("/subjects/:id", master.deleteSubject);
 // ========================================
 // DYNAMIC SUBJECT TYPES
 // ========================================
